@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ZTE MC889",
+        "description": "Router address and the password of its web panel.",
+        "data": {
+          "host": "Router address",
+          "password": "Password",
+          "mark_read": "Mark received SMS as read on the router"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Password changed",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the router",
+      "invalid_auth": "Wrong password",
+      "busy": "Router has another active session (log out of the web panel and retry)",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This router is already configured",
+      "reauth_successful": "Password updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": { "name": "Unread messages" },
+      "last_message": { "name": "Last message" }
+    },
+    "text": {
+      "number": { "name": "SMS recipient" },
+      "message": { "name": "SMS text" }
+    },
+    "button": { "send": { "name": "Send SMS" } },
+    "event": { "received": { "name": "SMS received" } }
+  },
+  "services": {
+    "send_sms": {
+      "name": "Send SMS",
+      "description": "Sends an SMS through the ZTE MC889.",
+      "fields": {
+        "number": { "name": "Number", "description": "Recipient phone number." },
+        "message": { "name": "Message", "description": "Message text." }
+      }
+    }
+  }
+}

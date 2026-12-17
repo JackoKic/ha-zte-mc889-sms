@@ -1,0 +1,13 @@
+send_sms:
+  fields:
+    number:
+      required: true
+      example: "+48123456789"
+      selector:
+        text:
+    message:
+      required: true
+      example: "Test z Home Assistanta"
+      selector:
+        text:
+          multiline: true

@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ZTE MC889",
+        "description": "Adres routera i hasło do jego panelu WWW.",
+        "data": {
+          "host": "Adres routera",
+          "password": "Hasło",
+          "mark_read": "Oznaczaj odebrane SMS-y jako przeczytane na routerze"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zmienione hasło",
+        "data": { "password": "Hasło" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z routerem",
+      "invalid_auth": "Błędne hasło",
+      "busy": "Router ma inną aktywną sesję (wyloguj się z panelu WWW i spróbuj ponownie)",
+      "unknown": "Nieoczekiwany błąd"
+    },
+    "abort": {
+      "already_configured": "Ten router jest już skonfigurowany",
+      "reauth_successful": "Hasło zaktualizowane"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": { "name": "Nieprzeczytane wiadomości" },
+      "last_message": { "name": "Ostatnia wiadomość" }
+    },
+    "text": {
+      "number": { "name": "Odbiorca SMS" },
+      "message": { "name": "Treść SMS" }
+    },
+    "button": { "send": { "name": "Wyślij SMS" } },
+    "event": { "received": { "name": "SMS odebrany" } }
+  },
+  "services": {
+    "send_sms": {
+      "name": "Wyślij SMS",
+      "description": "Wysyła SMS przez ZTE MC889.",
+      "fields": {
+        "number": { "name": "Numer", "description": "Numer telefonu odbiorcy." },
+        "message": { "name": "Wiadomość", "description": "Treść wiadomości." }
+      }
+    }
+  }
+}
