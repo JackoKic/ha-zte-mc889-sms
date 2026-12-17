@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -11,7 +12,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import ZteAuthError, ZteError, ZteMc889Api
-from .const import CONF_MARK_READ, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .const import CONF_MARK_READ, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -31,7 +32,13 @@ class ZteSmsCoordinator(DataUpdateCoordinator[SmsData]):
             _LOGGER,
             config_entry=entry,
             name=DOMAIN,
-            update_interval=DEFAULT_SCAN_INTERVAL,
+            update_interval=timedelta(
+                seconds=int(
+                    entry.options.get(
+                        CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL.total_seconds()
+                    )
+                )
+            ),
         )
         self.api = api
         self._seen: set[str] | None = None

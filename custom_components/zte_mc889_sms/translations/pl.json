@@ -12,7 +12,9 @@
       },
       "reauth_confirm": {
         "title": "Zmienione hasło",
-        "data": { "password": "Hasło" }
+        "data": {
+          "password": "Hasło"
+        }
       }
     },
     "error": {
@@ -28,23 +30,65 @@
   },
   "entity": {
     "sensor": {
-      "unread": { "name": "Nieprzeczytane wiadomości" },
-      "last_message": { "name": "Ostatnia wiadomość" }
+      "unread": {
+        "name": "Nieprzeczytane wiadomości"
+      },
+      "last_message": {
+        "name": "Ostatnia wiadomość"
+      }
     },
     "text": {
-      "number": { "name": "Odbiorca SMS" },
-      "message": { "name": "Treść SMS" }
+      "number": {
+        "name": "Odbiorca SMS"
+      },
+      "message": {
+        "name": "Treść SMS"
+      }
     },
-    "button": { "send": { "name": "Wyślij SMS" } },
-    "event": { "received": { "name": "SMS odebrany" } }
+    "button": {
+      "send": {
+        "name": "Wyślij SMS"
+      }
+    },
+    "event": {
+      "received": {
+        "name": "SMS odebrany"
+      }
+    }
   },
   "services": {
     "send_sms": {
       "name": "Wyślij SMS",
       "description": "Wysyła SMS przez ZTE MC889.",
       "fields": {
-        "number": { "name": "Numer", "description": "Numer telefonu odbiorcy." },
-        "message": { "name": "Wiadomość", "description": "Treść wiadomości." }
+        "number": {
+          "name": "Numer",
+          "description": "Numer telefonu odbiorcy."
+        },
+        "message": {
+          "name": "Wiadomość",
+          "description": "Treść wiadomości."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Częstotliwość sprawdzania",
+        "description": "Jak często sprawdzać router pod kątem nowych SMS-ów",
+        "data": {
+          "scan_interval": "Co ile sprawdzać"
+        }
+      }
+    }
+  },
+  "selector": {
+    "scan_interval": {
+      "options": {
+        "60": "1 minuta",
+        "300": "5 minut",
+        "3600": "1 godzina"
       }
     }
   }

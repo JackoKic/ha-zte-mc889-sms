@@ -20,6 +20,8 @@ który szyfruje pola SMS (RSA + AES-GCM).
 - Polskie znaki i emoji (UCS-2), automatyczny wybór kodowania GSM7/UNICODE
 - Przy każdej operacji: logowanie → akcja → wylogowanie, więc nie blokuje panelu WWW routera
 - Konfiguracja przez GUI (adres routera + hasło), reautoryzacja po zmianie hasła
+- Częstotliwość sprawdzania SMS-ów do wyboru: **1 minuta** (domyślnie), **5 minut** lub **1 godzina**
+  (Ustawienia → Urządzenia i usługi → ZTE MC889 SMS → ⚙ Konfiguruj)
 
 ## Instalacja
 
@@ -60,7 +62,7 @@ actions:
 ## Uwagi
 
 - Router pozwala na jedną aktywną sesję – jeśli akurat jesteś zalogowany w panelu WWW,
-  odczyt może chwilowo się nie udać (integracja ponowi próbę przy następnym odpytaniu, co 60 s).
+  odczyt może chwilowo się nie udać (integracja ponowi próbę przy następnym odpytaniu).
 - Opcja „oznaczaj odebrane jako przeczytane” jest domyślnie wyłączona.
 - Nazwa encji zdarzenia zależy od języka HA – sprawdź ją w *Encje*.
 
@@ -105,7 +107,7 @@ so the router's web panel isn't locked.
 or copy `custom_components/zte_mc889_sms` into `/config/custom_components/`; restart HA;
 *Settings → Devices & services → Add integration → ZTE MC889 SMS*.
 
-**Notes:** the router allows one active session at a time; polling interval is 60 s;
+**Notes:** the router allows one active session at a time; polling interval is selectable in the integration options (1 min default, 5 min, 1 h);
 "mark as read" is optional and off by default.
 
 **Credits:** protocol knowledge from the community – see the list above (Kajkac, tpoechtrager,

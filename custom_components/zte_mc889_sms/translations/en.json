@@ -12,7 +12,9 @@
       },
       "reauth_confirm": {
         "title": "Password changed",
-        "data": { "password": "Password" }
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -28,23 +30,65 @@
   },
   "entity": {
     "sensor": {
-      "unread": { "name": "Unread messages" },
-      "last_message": { "name": "Last message" }
+      "unread": {
+        "name": "Unread messages"
+      },
+      "last_message": {
+        "name": "Last message"
+      }
     },
     "text": {
-      "number": { "name": "SMS recipient" },
-      "message": { "name": "SMS text" }
+      "number": {
+        "name": "SMS recipient"
+      },
+      "message": {
+        "name": "SMS text"
+      }
     },
-    "button": { "send": { "name": "Send SMS" } },
-    "event": { "received": { "name": "SMS received" } }
+    "button": {
+      "send": {
+        "name": "Send SMS"
+      }
+    },
+    "event": {
+      "received": {
+        "name": "SMS received"
+      }
+    }
   },
   "services": {
     "send_sms": {
       "name": "Send SMS",
       "description": "Sends an SMS through the ZTE MC889.",
       "fields": {
-        "number": { "name": "Number", "description": "Recipient phone number." },
-        "message": { "name": "Message", "description": "Message text." }
+        "number": {
+          "name": "Number",
+          "description": "Recipient phone number."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Message text."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling interval",
+        "description": "How often to check the router for new SMS",
+        "data": {
+          "scan_interval": "Check interval"
+        }
+      }
+    }
+  },
+  "selector": {
+    "scan_interval": {
+      "options": {
+        "60": "1 minute",
+        "300": "5 minutes",
+        "3600": "1 hour"
       }
     }
   }
